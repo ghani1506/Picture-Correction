@@ -1,0 +1,76 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Super HD Image Fix & Recolour — Offline (Browser)</title>
+  <link rel="stylesheet" href="styles.css" />
+  <!-- OpenCV.js (WASM) from CDN for in-browser image ops -->
+  <script async src="https://cdn.jsdelivr.net/npm/@techstark/opencv-js@4.9.0-1/opencv.min.js"></script>
+</head>
+<body>
+  <header class="topbar">
+    <h1>Super HD — Fix • Denoise • Sharpen • Recolour • Upscale</h1>
+    <p class="sub">Runs fully in your browser. Deploy on GitHub Pages. No server needed.</p>
+  </header>
+
+  <main class="container">
+    <section class="panel">
+      <label class="file-label">
+        <input id="fileInput" type="file" accept="image/*" />
+        <span>Select or drop an image…</span>
+      </label>
+
+      <div class="controls">
+        <div class="row">
+          <label>Upscale
+            <select id="scale">
+              <option value="1">1× (no upscaling)</option>
+              <option value="2" selected>2×</option>
+              <option value="4">4×</option>
+            </select>
+          </label>
+
+          <label>Strength
+            <input id="strength" type="range" min="0" max="100" step="1" value="60" />
+          </label>
+
+          <label>Color Boost
+            <input id="sat" type="range" min="-50" max="100" step="1" value="15" />
+          </label>
+
+          <label>De-noise
+            <input id="denoise" type="range" min="0" max="100" step="1" value="30" />
+          </label>
+
+          <button id="autoBtn">Auto Fix</button>
+          <button id="downloadBtn" disabled>Download</button>
+        </div>
+        <details class="help">
+          <summary>Advanced (optional)</summary>
+          <p>You can fine-tune: Contrast/CLAHE, Sharpen radius, and try grayscale detection with recolour tint. See README.</p>
+        </details>
+      </div>
+
+      <div class="canvas-wrap">
+        <figure>
+          <figcaption>Original</figcaption>
+          <canvas id="canvasIn"></canvas>
+        </figure>
+        <figure>
+          <figcaption>Enhanced</figcaption>
+          <canvas id="canvasOut"></canvas>
+        </figure>
+      </div>
+
+      <p id="status" class="status">Load an image to begin…</p>
+    </section>
+  </main>
+
+  <footer class="foot">
+    <p>Tip: For best results, start with the default settings, then adjust Strength/Color Boost/Denoise. All processing is on-device.</p>
+  </footer>
+
+  <script src="script.js"></script>
+</body>
+</html>
